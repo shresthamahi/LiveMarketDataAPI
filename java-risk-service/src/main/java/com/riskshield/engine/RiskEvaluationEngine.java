@@ -23,7 +23,7 @@ public class RiskEvaluationEngine {
         //calculate percent and loss on our asset
         double postionPnL= POSITION_NOTIONAL_GBP * (percentChange/100);
         //calculating intraday high-low volality
-        double intradaySwingpercent= (quote.highPrice()- quote.lowPrice()/quote.previousClose())*100;
+        double intradaySwingpercent= ((quote.highPrice()- quote.lowPrice())/quote.previousClose())*100;
 
 
         /*

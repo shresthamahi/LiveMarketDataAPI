@@ -4,11 +4,13 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.riskshield.model.MarketQuote;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.Optional;
 
+@Component
 public class FinnhubClient {
 
     private  RestTemplate restTemplate;
@@ -34,18 +36,29 @@ public class FinnhubClient {
 
     public Optional<MarketQuote> fetchQuote(String symbol){
         String url= String.format("%s/quote?symbol=%s&token=%s", baseurl,symbol,apiKey);
+        //System.out.println("URL IS:::"+url);
         try{
             FinnhubQuoteResponse response=restTemplate.getForObject(url, FinnhubQuoteResponse.class);
+           // System.out.println("Over here.........++++++++");
+            //System.out.println(response.currentPrice);
 
-            if(response==null || response.currentPrice<=0){
+            if(response==null)
+            {
+                System.out.println("Response is empty");
+                return Optional.empty();
+            }
+
+            if(response.currentPrice()<=0)
+            {
+                System.out.println("Current price is invalid");
                 return Optional.empty();
             }
 
             return Optional.of(new MarketQuote(
                     symbol,
                     response.currentPrice(),
-                    response.highPrice(),
                     response.previousClose(),
+                    response.highPrice(),
                     response.lowPrice()
 
             ));
