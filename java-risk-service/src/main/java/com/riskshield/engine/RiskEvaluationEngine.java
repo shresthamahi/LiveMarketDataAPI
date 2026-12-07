@@ -2,9 +2,11 @@ package com.riskshield.engine;
 
 import com.riskshield.event.RiskBreachEvent;
 import com.riskshield.model.MarketQuote;
+import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 
+@Component
 public class RiskEvaluationEngine {
 
     private static final double POSITION_NOTIONAL_GBP=100_000.00;

@@ -1,0 +1,6 @@
+docker run -d `
+>> --name redpanda-console `
+>> -p 8081:8080 `
+>> -e KAFKA_BROKERS=host.docker.internal:19092 `
+>> docker.redpanda.com/redpandadata/console:latest
+bd0f7e01e95103d53eb6dd3b10b084367ba2ebfd81c6ac66b4ded24af0bcbb74
